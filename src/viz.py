@@ -67,6 +67,17 @@ def plot_roc(msld: MultiScaleLineDetector, dataset: list[Sample], ax: plt.Axes =
     # TODO: 2.3.Q2
     # Utilisez la fonction roc(dataset) déjà implémentée.
 
-    roc_auc = ...
+    fpr, tpr, thresholds = roc(msld, dataset)
+    roc_auc = auc(fpr, tpr)
+
+    ax.plot(fpr, tpr, label=f"MSLD (AUC = {roc_auc:.4f})")
+    ax.plot([0, 1], [0, 1], linestyle="--", color="gray", label="Hasard (AUC = 0.5)")
+    ax.set_xlabel("Taux de faux positifs (FPR)")
+    ax.set_ylabel("Taux de vrais positifs (TPR)")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.set_aspect("equal")
+    ax.grid(True, alpha=0.3)
+    ax.legend(loc="lower right")
 
     return roc_auc

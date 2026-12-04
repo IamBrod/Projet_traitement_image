@@ -256,7 +256,20 @@ def dice(msld: MultiScaleLineDetector, dataset: list[Sample], threshold: float) 
     # TODO: 2.2.Q2
     # Vous pouvez utiliser la fonction `_dice` fournie tout en bas de ce fichier.
 
-    dice_index = ...
+    y_true = []
+    y_pred = []
+
+    for d in dataset:
+        # Segmentation binaire de l'image, puis sélection des pixels de la région d'intérêt.
+        pred = msld.segment_vessels(d.image, threshold)
+        y_true.append(d.label[d.mask])
+        y_pred.append(pred[d.mask])
+
+    # On regroupe les pixels de toutes les images (même convention que roc() et naive_metrics()).
+    y_true = np.concatenate(y_true)
+    y_pred = np.concatenate(y_pred)
+
+    dice_index = _dice(y_true, y_pred)
 
     return dice_index
 
